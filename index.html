@@ -332,20 +332,20 @@
       100% { transform: translate3d(-16px, 92svh, 0) rotate(330deg); opacity: 0; }
     }
 
-    /* Divine Slowly Rotating Gold Mandala Halo behind Lord Murugan */
-    .hero-mandala {
+    /* Celestial Mandala & Sunburst LOCKED concentric to Lord Murugan's golden head halo (48.2%, 30.8%) */
+    .murugan-wrap .hero-mandala {
       position: absolute;
-      left: 50%;
-      top: 52%;
-      z-index: 3;
-      width: min(92vw, 520px);
-      height: min(92vw, 520px);
-      transform: translate(-50%, calc(-50% - var(--p) * 14vh));
-      opacity: calc(0.24 * clamp(0, calc(1 - max(0, var(--p) - 0.14) * 3.8), 1));
+      left: 48.2%;
+      top: 30.8%;
+      z-index: -1;
+      width: 112%;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      transform: translate(-50%, -50%);
+      opacity: 0.42;
       pointer-events: none;
-      will-change: transform, opacity;
     }
-    .hero-mandala img {
+    .murugan-wrap .hero-mandala img {
       width: 100%; height: 100%; object-fit: contain; display: block;
       animation: heroMandalaSpin 64s linear infinite;
     }
@@ -354,24 +354,24 @@
       to   { transform: rotate(360deg); }
     }
 
-    /* Soft Golden Sunburst Rays behind Lord Murugan */
-    .hero-rays {
+    .murugan-wrap .hero-rays {
       position: absolute;
-      left: 50%;
-      top: 52%;
-      z-index: 2;
-      width: min(110vw, 640px);
-      height: min(110vw, 640px);
-      transform: translate(-50%, calc(-50% - var(--p) * 14vh));
+      left: 48.2%;
+      top: 30.8%;
+      z-index: -2;
+      width: 138%;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      transform: translate(-50%, -50%);
       border-radius: 50%;
       background: repeating-conic-gradient(
         from 0deg,
-        rgba(246, 212, 106, 0.13) 0deg 8deg,
+        rgba(246, 212, 106, 0.16) 0deg 8deg,
         rgba(255, 248, 224, 0) 8deg 22.5deg
       );
       -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,0.9) 18%, rgba(0,0,0,0.35) 52%, transparent 72%);
       mask-image: radial-gradient(circle, rgba(0,0,0,0.9) 18%, rgba(0,0,0,0.35) 52%, transparent 72%);
-      opacity: clamp(0, calc(1 - max(0, var(--p) - 0.12) * 3.4), 0.9);
+      opacity: 0.9;
       pointer-events: none;
       animation: heroMandalaSpin 90s linear infinite reverse;
     }
@@ -397,23 +397,20 @@
     .hs.a5 { left: 26%; top: 24%; width: 9px;  height: 9px;  animation-delay: -1.2s; }
     .hs.a6 { right: 24%; top: 26%; width: 9px;  height: 9px;  animation-delay: -2.0s; }
 
-    /* Lord Murugan */
+    /* Lord Murugan — aspect-locked wrapper so halo mandala stays pixel-perfect at 48.2%, 30.8% */
     .murugan-wrap {
       position: absolute;
       left: 50%;
       top: 56%;
       z-index: 5;
-      transform: translate3d(-50%, calc(-46% - var(--p) * 14vh), 0) scale(calc(1 - var(--p) * 0.16));
+      transform: translate3d(-50%, calc(-50% - var(--p) * 14vh), 0) scale(calc(1 - var(--p) * 0.16));
       opacity: clamp(0, calc(1 - max(0, var(--p) - 0.14) * 3.8), 1);
-      width: min(74vw, 390px);
-      max-height: 54svh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: min(74vw, 390px, 40.5svh);
+      aspect-ratio: 864 / 1152;
       pointer-events: none;
       will-change: transform, opacity;
     }
-    .murugan-wrap img { width: 100%; height: auto; max-height: 54svh; object-fit: contain; display: block; }
+    .murugan-wrap > img { width: 100%; height: 100%; object-fit: contain; display: block; position: relative; z-index: 1; }
 
     /* Fireworks Canvas behind Temple (Left, Center, Right golden celebratory bursts!) */
     #fwCanvas {
@@ -664,17 +661,21 @@
       transform: translate3d(calc((1 - clamp(0, (var(--p) - 0.54) * 2.4, 1)) * 26vw), 0, 0) scaleX(-1);
     }
 
-    /* Poetic Bilingual Quote floating in the sunlit sky above the Temple Gopuram */
+    /* Poetic Bilingual Quote mathematically dead-center in sky between Thoranam & Gopuram peak */
     .temple-quote {
       position: absolute;
-      top: calc(20svh + env(safe-area-inset-top));
+      top: calc(24svh + env(safe-area-inset-top));
       left: 50%;
       z-index: 11;
-      width: min(88vw, 520px);
+      width: min(86vw, 500px);
       text-align: center;
       padding: 0 0.8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       pointer-events: none;
-      transform: translate3d(-50%, calc((1 - clamp(0, (var(--p) - 0.58) * 3.0, 1)) * 18px), 0);
+      transform: translate3d(-50%, calc(-50% + (1 - clamp(0, (var(--p) - 0.58) * 3.0, 1)) * 16px), 0);
       opacity: clamp(0, calc((var(--p) - 0.58) * 3.4), 1);
       will-change: transform, opacity;
     }
@@ -967,26 +968,30 @@
     .par-names { font-family: 'Cormorant Garamond', serif; font-size: clamp(1rem, 4.1vw, 1.24rem); font-weight: 600; color: var(--em); line-height: 1.68; }
 
     /* ================= 3) DATE WITH REAL SACRED GOLD KOLAM MANDALA ================= */
+    /* Mandala anchored dead-center inside .num-box behind "08" */
     .mandala {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: min(92vw, 460px);
-      height: min(92vw, 460px);
+      width: min(84vw, 390px);
+      height: min(84vw, 390px);
       transform: translate(-50%, -50%);
-      opacity: 0.36;
+      opacity: 0.34;
       pointer-events: none;
+      z-index: 0;
       animation: slowSpin 52s linear infinite;
     }
     .mandala img { width: 100%; height: 100%; object-fit: contain; display: block; }
     @keyframes slowSpin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
 
-    .dn { display: grid; grid-template-columns: 1fr; gap: 0.6rem; max-width: 340px; margin: 0.6rem auto 0; }
-    .dn .mo, .dn .yr { font-family: 'Cormorant Garamond', serif; font-size: 1.32rem; font-weight: 700; color: var(--em); letter-spacing: 0.08em; }
+    .dn { display: grid; grid-template-columns: 1fr; gap: 0.6rem; max-width: 340px; margin: 0.6rem auto 0; position: relative; }
+    .dn .mo, .dn .yr { position: relative; z-index: 2; font-family: 'Cormorant Garamond', serif; font-size: 1.32rem; font-weight: 700; color: var(--em); letter-spacing: 0.08em; }
     html[lang="ta"] .dn .mo { font-size: 1.15rem; }
     .dn .mo .day { display: block; font-size: 0.76em; color: var(--agd); margin-bottom: 0.2rem; }
-    .dn .num-box { padding: 0.6rem 0; border-top: 1.5px solid rgba(185, 134, 32, 0.42); border-bottom: 1.5px solid rgba(185, 134, 32, 0.42); }
+    .dn .num-box { position: relative; padding: 0.9rem 0; border-top: 1.5px solid rgba(185, 134, 32, 0.42); border-bottom: 1.5px solid rgba(185, 134, 32, 0.42); }
     .dn .big-n {
+      position: relative;
+      z-index: 2;
       display: block;
       font-family: 'Cinzel', serif;
       font-size: clamp(3.9rem, 15vw, 5.7rem);
@@ -1144,8 +1149,6 @@
         <span class="hp rose"></span><span class="hp jas"></span><span class="hp rose"></span>
       </div>
 
-      <div class="hero-rays" aria-hidden="true"></div>
-      <div class="hero-mandala" aria-hidden="true"><img src="assets/temple-mandala.webp" alt="" /></div>
       <div class="hero-sparkles" aria-hidden="true">
         <svg class="hs a1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>
         <svg class="hs a2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>
@@ -1156,6 +1159,8 @@
       </div>
 
       <div class="murugan-wrap">
+        <div class="hero-rays" aria-hidden="true"></div>
+        <div class="hero-mandala" aria-hidden="true"><img src="assets/temple-mandala.webp?v=2" alt="" /></div>
         <img src="assets/vel-murugan.webp" alt="Lord Murugan" />
       </div>
 
@@ -1299,7 +1304,7 @@
       <p class="eyebrow rv" data-ta="எங்கள் குடும்பத்தாருடன் இணைந்து" data-en="Together with our families, we">எங்கள் குடும்பத்தாருடன் இணைந்து</p>
 
       <div class="couple-stage rv">
-        <div class="couple-halo" aria-hidden="true"><img src="assets/temple-mandala.webp" alt="" /></div>
+        <div class="couple-halo" aria-hidden="true"><img src="assets/temple-mandala.webp?v=2" alt="" /></div>
         <div class="couple-art">
           <img src="assets/couple-portrait.webp?v=5" alt="M. Raghul and S. Subasri wedding illustration" />
         </div>
@@ -1320,15 +1325,14 @@
         </div>
         <div class="par-col">
           <div class="par-role" data-ta="மணமகள்" data-en="The Bride">மணமகள்</div>
-          <div class="par-names" data-ta="திரு. T. சுப்பிரமணியன் – திருமதி. E. பரமேஸ்வரி ஆகியோரின் மகள்" data-en="Daughter of Mr. T. Subramaniyan &amp; Mrs. E. Parameswari">திரு. T. சுப்பிரமணியன் – திருமதி. E. பரமேஸ்வரி ஆகியோரின் மகள்</div>
+          <div class="par-names" data-ta="திரு. T. சுப்பிரமணியன் – திருமதி. S. பரமேஸ்வரி ஆகியோரின் மகள்" data-en="Daughter of Mr. T. Subramaniyan &amp; Mrs. S. Parameswari">திரு. T. சுப்பிரமணியன் – திருமதி. S. பரமேஸ்வரி ஆகியோரின் மகள்</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3) DATE WITH REAL SACRED GOLD KOLAM MANDALA -->
+  <!-- 3) DATE WITH REAL SACRED GOLD KOLAM MANDALA CENTERED ON "08" -->
   <section id="date" class="sec fest">
-    <div class="mandala" aria-hidden="true"><img src="assets/temple-mandala.webp" alt="" /></div>
     <div class="in">
       <p class="eyebrow rv" data-ta="எங்கள் திருமண நாள்" data-en="Our big day">எங்கள் திருமண நாள்</p>
       <div class="dn rv">
@@ -1336,7 +1340,10 @@
           <span class="day" data-ta="திங்கள்" data-en="Monday">திங்கள்</span>
           <span data-ta="பிப்ரவரி" data-en="February">பிப்ரவரி</span>
         </div>
-        <div class="num-box"><span class="big-n gold-sweep">08</span></div>
+        <div class="num-box">
+          <div class="mandala" aria-hidden="true"><img src="assets/temple-mandala.webp?v=2" alt="" /></div>
+          <span class="big-n gold-sweep">08</span>
+        </div>
         <div class="yr">2027</div>
       </div>
     </div>
@@ -1403,8 +1410,8 @@
       <p class="quote rv" data-ta="உங்கள் வருகையும் ஆசிகளுமே எங்களுக்குப் பெரிய பரிசு." data-en="Your presence and blessings are the greatest gift.">உங்கள் வருகையும் ஆசிகளுமே எங்களுக்குப் பெரிய பரிசு.</p>
       <p class="script-love gold-sweep rv" data-ta="அன்புடனும் நன்றியுடனும்" data-en="With love and gratitude">அன்புடனும் நன்றியுடனும்</p>
       <p class="fam rv"
-         data-ta="A. மாரிமுத்து – M. புஷ்பலதா &amp;<br/>T. சுப்பிரமணியன் – E. பரமேஸ்வரி<br/>குடும்பத்தினர்"
-         data-en="The families of<br/>A. Marimuthu – M. Pushpalatha &amp;<br/>T. Subramaniyan – E. Parameswari">A. மாரிமுத்து – M. புஷ்பலதா &amp;<br/>T. சுப்பிரமணியன் – E. பரமேஸ்வரி<br/>குடும்பத்தினர்</p>
+         data-ta="A. மாரிமுத்து – M. புஷ்பலதா &amp;<br/>T. சுப்பிரமணியன் – S. பரமேஸ்வரி<br/>குடும்பத்தினர்"
+         data-en="The families of<br/>A. Marimuthu – M. Pushpalatha &amp;<br/>T. Subramaniyan – S. Parameswari">A. மாரிமுத்து – M. புஷ்பலதா &amp;<br/>T. சுப்பிரமணியன் – S. பரமேஸ்வரி<br/>குடும்பத்தினர்</p>
       <h3 class="rv"><span data-ta="M. ராகுல்" data-en="M. Raghul">M. ராகுல்</span><span class="heart" aria-hidden="true"> ♥ </span><span data-ta="S. சுபஸ்ரீ" data-en="S. Subasri">S. சுபஸ்ரீ</span></h3>
       <button id="lang2" class="btn o" type="button">English</button>
       <p id="visitCnt" class="visit-cnt" aria-live="polite"></p>
