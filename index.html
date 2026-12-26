@@ -888,6 +888,15 @@
       margin-bottom: 2rem;
     }
     .foot .heart { color: #B84260; font-family: sans-serif; font-size: 0.7em; vertical-align: middle; }
+    .visit-cnt {
+      margin-top: 1.4rem;
+      font-size: 0.76rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .visit-cnt.show { opacity: 0.78; }
 
     /* Desktop Enhancement */
     @media (min-width: 720px) {
@@ -1190,6 +1199,7 @@
       </h3>
 
       <button id="lang2" class="btn o" type="button">English</button>
+      <p id="visitCnt" class="visit-cnt" aria-live="polite"></p>
     </div>
   </footer>
 
@@ -1378,6 +1388,36 @@
     }
     window.addEventListener('pointerdown', autoStartOnce, { passive: true });
     window.addEventListener('touchstart', autoStartOnce, { passive: true });
+
+    // Subtle live view counter (CounterAPI - zero login, hides gracefully if offline)
+    (function trackViews() {
+      const el = document.getElementById('visitCnt');
+      if (!el) return;
+      const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname.startsWith('192.168.');
+      const endpoint = isLocal
+        ? 'https://api.counterapi.dev/v1/raghulsubasri-wedding/visits/'
+        : 'https://api.counterapi.dev/v1/raghulsubasri-wedding/visits/up';
+      let cachedCount = null;
+      function renderCount() {
+        if (cachedCount == null) return;
+        const lang = root.getAttribute('lang');
+        el.textContent = lang === 'ta'
+          ? `${cachedCount.toLocaleString('en-IN')} பார்வைகள்`
+          : `${cachedCount.toLocaleString('en-IN')} views`;
+        el.classList.add('show');
+      }
+      const origSetLang = setLang;
+      setLang = function (lang) { origSetLang(lang); renderCount(); };
+      fetch(endpoint)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d && typeof d.count === 'number') {
+            cachedCount = d.count;
+            renderCount();
+          }
+        })
+        .catch(() => {});
+    })();
   </script>
 </body>
 </html>
