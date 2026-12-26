@@ -72,22 +72,38 @@
       letter-spacing: 0.015em;
     }
 
-    /* Liquid Gold Shimmer Pass Animation */
+    /* Radiant Liquid Temple Gold Shimmer (no muddy brown tones!) */
     .gold-sweep {
       background: linear-gradient(110deg,
-        #6E4208 0%,
-        #8C580E 26%,
-        #B8841D 40%,
-        #FFE9A0 50%,
-        #C48F22 60%,
-        #7B4A09 74%,
-        #5E3706 100%);
+        #9A6A0A 0%,
+        #C7941D 26%,
+        #E6B93A 40%,
+        #FFF2B2 50%,
+        #DFB030 60%,
+        #B58214 74%,
+        #8E5F08 100%);
       background-size: 240% auto;
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      color: #7B4A09;
-      animation: goldPass 4.6s linear infinite;
+      color: #B58214;
+      animation: goldPass 4.4s linear infinite;
+    }
+    /* Royal Crimson-Maroon + Gold Shimmer for Couple Names */
+    .names .gold-sweep {
+      background: linear-gradient(110deg,
+        #6E0C1A 0%,
+        #9E172A 30%,
+        #D13146 44%,
+        #FFE394 52%,
+        #9E172A 64%,
+        #6E0C1A 100%);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #7E1020;
+      animation: goldPass 5.2s linear infinite;
     }
     @keyframes goldPass {
       from { background-position: 180% center; }
