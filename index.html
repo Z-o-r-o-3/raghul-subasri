@@ -65,6 +65,55 @@
       color: #6A460B;
     }
 
+    /* Subtle Floating Music Toggle (top-left, mirrors language button) */
+    .musicbtn {
+      position: fixed;
+      top: calc(12px + env(safe-area-inset-top));
+      left: calc(14px + env(safe-area-inset-left));
+      z-index: 90;
+      appearance: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      height: 36px;
+      padding: 0 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      border-radius: 999px;
+      border: 1px solid rgba(168, 131, 46, 0.42);
+      background: rgba(253, 250, 242, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--em);
+      font-family: 'Noto Sans Tamil', 'Jost', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      box-shadow: 0 4px 14px rgba(15, 74, 59, 0.08);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .musicbtn:active { transform: scale(0.96); }
+    .musicbtn .bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+    .musicbtn .bars span {
+      width: 2px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--ag);
+      transition: height 0.2s ease;
+    }
+    .musicbtn.on .bars span { animation: eq 0.9s ease-in-out infinite alternate; }
+    .musicbtn.on .bars span:nth-child(2) { animation-delay: -0.35s; }
+    .musicbtn.on .bars span:nth-child(3) { animation-delay: -0.65s; }
+    @keyframes eq {
+      from { height: 3px; }
+      to { height: 11px; }
+    }
+
     /* Subtle Floating Language Toggle */
     .langbtn {
       position: fixed;
@@ -884,13 +933,17 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .pt, .hp, .dn .big-n, .hint, .couple-art, .peacock img, .p-spark, .p-petal { animation: none !important; }
+      .pt, .hp, .dn .big-n, .hint, .couple-art, .peacock img, .p-spark, .p-petal, .musicbtn.on .bars span { animation: none !important; }
       .rv { opacity: 1 !important; transform: none !important; }
     }
   </style>
 </head>
 <body>
 
+  <button id="musicBtn" class="musicbtn" type="button" aria-label="Toggle background music">
+    <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span id="musicLbl" data-ta="இசை" data-en="Music">இசை</span>
+  </button>
   <button id="lang" class="langbtn" type="button" aria-label="Switch language">English</button>
 
   <!-- 1) SERENE HERO -->
@@ -990,14 +1043,14 @@
          data-en="Together with our families, we">எங்கள் குடும்பத்தாருடன் இணைந்து</p>
 
       <div class="couple-art rv">
-        <img src="assets/couple-portrait.webp?v=3" alt="Raghul and Subashree wedding illustration" />
+        <img src="assets/couple-portrait.webp?v=3" alt="M. Raghul and S. Subasri wedding illustration" />
       </div>
 
       <div class="names-wrap rv">
         <h1 class="names">
-          <span class="nm-line" data-ta="ராகுல்" data-en="Raghul">ராகுல்</span>
+          <span class="nm-line" data-ta="M. ராகுல்" data-en="M. Raghul">M. ராகுல்</span>
           <span class="amp">&amp;</span>
-          <span class="nm-line" data-ta="சுபஸ்ரீ" data-en="Subashree">சுபஸ்ரீ</span>
+          <span class="nm-line" data-ta="S. சுபஸ்ரீ" data-en="S. Subasri">S. சுபஸ்ரீ</span>
         </h1>
       </div>
 
@@ -1131,9 +1184,9 @@
          data-en="The families of<br/>Marimuthu – Pushpalatha &amp;<br/>Subramaniyan – Parameswari">மாரிமுத்து – புஷ்பலதா &amp;<br/>சுப்பிரமணியன் – பரமேஸ்வரி<br/>குடும்பத்தினர்</p>
 
       <h3 class="rv">
-        <span data-ta="ராகுல்" data-en="Raghul">ராகுல்</span>
+        <span data-ta="M. ராகுல்" data-en="M. Raghul">M. ராகுல்</span>
         <span class="heart" aria-hidden="true"> ♥ </span>
-        <span data-ta="சுபஸ்ரீ" data-en="Subashree">சுபஸ்ரீ</span>
+        <span data-ta="S. சுபஸ்ரீ" data-en="S. Subasri">S. Subasri</span>
       </h3>
 
       <button id="lang2" class="btn o" type="button">English</button>
@@ -1175,7 +1228,7 @@
       root.setAttribute('lang', lang);
       document.title = lang === 'ta'
         ? 'திருமண அழைப்பிதழ் · M. ராகுல் & S. சுபஸ்ரீ'
-        : 'Wedding Invitation · M. Raghul & S. Subashree';
+        : 'Wedding Invitation · M. Raghul & S. Subasri';
       i18nNodes.forEach((el) => {
         el.innerHTML = el.getAttribute('data-' + lang);
       });
@@ -1188,6 +1241,143 @@
     }
     btn1.addEventListener('click', toggleLang);
     btn2.addEventListener('click', toggleLang);
+
+    // Serene Carnatic Ambient Background Music (Pure Web Audio API: Mohanam Raga + soft tanpura drone)
+    const musicBtn = document.getElementById('musicBtn');
+    let audioCtx = null;
+    let masterGain = null;
+    let melodyTimer = null;
+    let isPlaying = false;
+    let userMuted = false;
+
+    // Gentle Mohanam pentatonic melody frequencies (Hz): Sa(C4), Ri(D4), Ga(E4), Pa(G4), Dha(A4), Sa(C5), Ri(D5), Ga(E5)
+    const melody = [
+      [261.63, 1.8], [329.63, 1.4], [392.00, 1.6], [440.00, 2.2],
+      [523.25, 2.4], [440.00, 1.4], [392.00, 1.8], [329.63, 2.0],
+      [293.66, 1.6], [329.63, 1.4], [392.00, 2.0], [523.25, 1.6],
+      [587.33, 2.2], [523.25, 1.8], [440.00, 1.6], [392.00, 2.4],
+      [329.63, 1.8], [293.66, 1.6], [261.63, 3.0]
+    ];
+    let step = 0;
+
+    function playNote(freq, dur) {
+      if (!audioCtx || !masterGain || !isPlaying) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const harm = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const filt = audioCtx.createBiquadFilter();
+
+      // Soft bansuri / warm bell blend
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      harm.type = 'triangle';
+      harm.frequency.setValueAtTime(freq * 2, now);
+
+      const harmGain = audioCtx.createGain();
+      harmGain.gain.setValueAtTime(0.08, now);
+
+      filt.type = 'lowpass';
+      filt.frequency.setValueAtTime(1100, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.11, now + 0.35);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + dur + 1.1);
+
+      osc.connect(filt);
+      harm.connect(harmGain);
+      harmGain.connect(filt);
+      filt.connect(gain);
+      gain.connect(masterGain);
+
+      osc.start(now);
+      harm.start(now);
+      osc.stop(now + dur + 1.2);
+      harm.stop(now + dur + 1.2);
+    }
+
+    function scheduleNext() {
+      if (!isPlaying) return;
+      const [f, d] = melody[step % melody.length];
+      playNote(f, d);
+      step++;
+      melodyTimer = setTimeout(scheduleNext, d * 950);
+    }
+
+    function startDrone() {
+      const now = audioCtx.currentTime;
+      // Soft Sa-Pa-Sa tanpura pad
+      [130.81, 196.00, 261.63].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        const lfo = audioCtx.createOscillator();
+        const lg = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(i === 2 ? 0.025 : 0.038, now);
+        lfo.frequency.setValueAtTime(0.16 + i * 0.05, now);
+        lg.gain.setValueAtTime(0.01, now);
+        lfo.connect(lg);
+        lg.connect(g.gain);
+        osc.connect(g);
+        g.connect(masterGain);
+        osc.start(now);
+        lfo.start(now);
+      });
+    }
+
+    function startMusic() {
+      if (isPlaying) return;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          masterGain.connect(audioCtx.destination);
+          startDrone();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isPlaying = true;
+        masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+        masterGain.gain.setValueAtTime(masterGain.gain.value || 0.0001, audioCtx.currentTime);
+        masterGain.gain.linearRampToValueAtTime(0.55, audioCtx.currentTime + 1.2);
+        musicBtn.classList.add('on');
+        scheduleNext();
+      } catch (e) {}
+    }
+
+    function stopMusic() {
+      if (!isPlaying) return;
+      isPlaying = false;
+      clearTimeout(melodyTimer);
+      if (audioCtx && masterGain) {
+        masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+        masterGain.gain.setValueAtTime(masterGain.gain.value, audioCtx.currentTime);
+        masterGain.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + 0.5);
+      }
+      musicBtn.classList.remove('on');
+    }
+
+    musicBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isPlaying) {
+        userMuted = true;
+        stopMusic();
+      } else {
+        userMuted = false;
+        startMusic();
+      }
+    });
+
+    // Gentle auto-start on first user interaction (mobile browser friendly)
+    function autoStartOnce() {
+      if (!userMuted && !isPlaying) startMusic();
+      window.removeEventListener('pointerdown', autoStartOnce);
+      window.removeEventListener('touchstart', autoStartOnce);
+    }
+    window.addEventListener('pointerdown', autoStartOnce, { passive: true });
+    window.addEventListener('touchstart', autoStartOnce, { passive: true });
   </script>
 </body>
 </html>
