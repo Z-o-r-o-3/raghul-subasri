@@ -484,7 +484,44 @@
     .hs.a5 { left: 26%; top: 24%; width: 9px;  height: 9px;  animation-delay: -1.2s; }
     .hs.a6 { right: 24%; top: 26%; width: 9px;  height: 9px;  animation-delay: -2.0s; }
 
-    /* Lord Murugan — aspect-locked wrapper so halo mandala stays pixel-perfect at 48.2%, 30.8% */
+    /* Subtle Ambient Drifting Birds gliding behind Lord Murugan during the 10s opening */
+    .murugan-birds {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: clamp(0, calc(1 - max(0, var(--p) - 0.08) * 5.0), 0.78);
+    }
+    .mbird {
+      position: absolute;
+      color: #FFFDF6;
+      filter: drop-shadow(0 1px 4px rgba(132, 89, 12, 0.22));
+      will-change: transform;
+    }
+    .mbird svg { display: block; width: 100%; height: auto; animation: doveFlap 0.78s ease-in-out infinite alternate; }
+    .mbird.b1 { top: 20%; left: -40px; width: 28px; animation: mbFlyR 12s linear infinite; }
+    .mbird.b2 { top: 25%; left: -40px; width: 20px; animation: mbFlyR 14.5s linear infinite -4.5s; }
+    .mbird.b3 { top: 32%; right: -40px; width: 24px; animation: mbFlyL 13s linear infinite -2s; }
+    .mbird.b4 { top: 16%; right: -40px; width: 18px; animation: mbFlyL 15.5s linear infinite -7.5s; }
+    .mbird.b5 { top: 39%; left: -40px; width: 22px; animation: mbFlyR 16s linear infinite -9s; }
+    .mbird.b6 { top: 28%; left: -40px; width: 16px; animation: mbFlyR 11.5s linear infinite -6s; }
+    @keyframes mbFlyR {
+      0%   { transform: translate3d(0, 12px, 0); opacity: 0; }
+      10%  { opacity: 0.92; }
+      50%  { transform: translate3d(54vw, -16px, 0); }
+      90%  { opacity: 0.85; }
+      100% { transform: translate3d(114vw, -30px, 0); opacity: 0; }
+    }
+    @keyframes mbFlyL {
+      0%   { transform: translate3d(0, 10px, 0) scaleX(-1); opacity: 0; }
+      10%  { opacity: 0.88; }
+      50%  { transform: translate3d(-54vw, -14px, 0) scaleX(-1); }
+      90%  { opacity: 0.82; }
+      100% { transform: translate3d(-114vw, -28px, 0) scaleX(-1); opacity: 0; }
+    }
+
+    /* Lord Murugan — aspect-locked wrapper so halo mandala stays pixel-perfect at 49.95%, 29.6% */
     .murugan-wrap {
       position: absolute;
       left: 50%;
@@ -497,7 +534,13 @@
       pointer-events: none;
       will-change: transform, opacity;
     }
-    .murugan-wrap > img { width: 100%; height: 100%; object-fit: contain; display: block; position: relative; z-index: 1; }
+    /* Clean aspect-locked wrapper around Murugan + Halo Mandala + Sunburst (locked at 49.95%, 29.6%) */
+    .murugan-zoom {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .murugan-zoom > img { width: 100%; height: 100%; object-fit: contain; display: block; position: relative; z-index: 1; }
 
     /* Fireworks Canvas behind Temple (Left, Center, Right golden celebratory bursts!) */
     #fwCanvas {
@@ -1294,7 +1337,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .hp, .gold-sweep, .hint, .couple-art, .peacock img, .p-spark, .p-petal, .musicbtn.on .bars span, .flame, .mandala, .pl-lotus, .pl-open.ready, .pl-sub, .dove svg, .hero-mandala img, .hero-rays, .hs, .elephant img, .couple-halo, .foot-zari, .foot-gold-sheen, .foot-spark { animation: none !important; }
+      .hp, .gold-sweep, .hint, .couple-art, .peacock img, .p-spark, .p-petal, .musicbtn.on .bars span, .flame, .mandala, .pl-lotus, .pl-open.ready, .pl-sub, .dove svg, .mbird, .mbird svg, .murugan-zoom, .hero-mandala img, .hero-rays, .hs, .elephant img, .couple-halo, .foot-zari, .foot-gold-sheen, .foot-spark { animation: none !important; }
+      .murugan-zoom { transform: scale(1) !important; }
       .rv { opacity: 1 !important; transform: none !important; filter: none !important; }
       .temple-quote { filter: none !important; }
     }
@@ -1369,10 +1413,22 @@
         <svg class="hs a6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>
       </div>
 
+      <!-- Graceful White Birds soaring behind Lord Murugan during the 10-second opening -->
+      <div class="murugan-birds" aria-hidden="true">
+        <span class="mbird b1"><svg viewBox="0 0 48 28" fill="currentColor"><path d="M24 18 C16 6, 4 4, 2 10 C8 11, 14 15, 19 20 L24 22 L29 20 C34 15, 40 11, 46 10 C44 4, 32 6, 24 18Z"/></svg></span>
+        <span class="mbird b2"><svg viewBox="0 0 48 28" fill="currentColor"><path d="M24 18 C16 6, 4 4, 2 10 C8 11, 14 15, 19 20 L24 22 L29 20 C34 15, 40 11, 46 10 C44 4, 32 6, 24 18Z"/></svg></span>
+        <span class="mbird b3"><svg viewBox="0 0 48 28" fill="currentColor"><path d="M24 18 C16 6, 4 4, 2 10 C8 11, 14 15, 19 20 L24 22 L29 20 C34 15, 40 11, 46 10 C44 4, 32 6, 24 18Z"/></svg></span>
+        <span class="mbird b4"><svg viewBox="0 0 48 28" fill="currentColor"><path d="M24 18 C16 6, 4 4, 2 10 C8 11, 14 15, 19 20 L24 22 L29 20 C34 15, 40 11, 46 10 C44 4, 32 6, 24 18Z"/></svg></span>
+        <span class="mbird b5"><svg viewBox="0 0 48 28" fill="currentColor"><path d="M24 18 C16 6, 4 4, 2 10 C8 11, 14 15, 19 20 L24 22 L29 20 C34 15, 40 11, 46 10 C44 4, 32 6, 24 18Z"/></svg></span>
+        <span class="mbird b6"><svg viewBox="0 0 48 28" fill="currentColor"><path d="M24 18 C16 6, 4 4, 2 10 C8 11, 14 15, 19 20 L24 22 L29 20 C34 15, 40 11, 46 10 C44 4, 32 6, 24 18Z"/></svg></span>
+      </div>
+
       <div class="murugan-wrap">
-        <div class="hero-rays" aria-hidden="true"></div>
-        <div class="hero-mandala" aria-hidden="true"><img src="assets/temple-mandala.webp?v=2" alt="" /></div>
-        <img src="assets/vel-murugan.webp" alt="Lord Murugan" />
+        <div class="murugan-zoom">
+          <div class="hero-rays" aria-hidden="true"></div>
+          <div class="hero-mandala" aria-hidden="true"><img src="assets/temple-mandala.webp?v=2" alt="" /></div>
+          <img src="assets/vel-murugan.webp" alt="Lord Murugan" />
+        </div>
       </div>
 
       <!-- Grand Golden Fireworks Canvas behind Temple (Left, Center, Right bursts) -->
@@ -1667,6 +1723,15 @@
   </footer>
 
   <script>
+    // Always start from the very top (Murugan card) on reload / hard refresh — never restore mid-page!
+    if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.addEventListener('pageshow', () => {
+      if (document.body.classList.contains('is-loading')) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    });
+
     const root = document.documentElement;
     const hero = document.querySelector('.hero');
 
@@ -1677,7 +1742,7 @@
       targetP = h > 0 ? Math.max(0, Math.min(1, window.scrollY / h)) : 0;
     }
     function stepParallax() {
-      smoothP += (targetP - smoothP) * 0.1;
+      smoothP += (targetP - smoothP) * 0.15;
       if (Math.abs(targetP - smoothP) < 0.0005) {
         smoothP = targetP;
         root.style.setProperty('--p', smoothP.toFixed(4));
@@ -1695,10 +1760,16 @@
     smoothP = targetP;
     root.style.setProperty('--p', smoothP.toFixed(4));
 
-    // Guided Smooth Auto-Scroll Tour (faster cinematic cruise through Hero, readable glide through Welcome/Events!)
+    // Guided Cinematic Auto-Scroll Tour:
+    // 1) Murugan Card hold: 5s -> 2) Peacock sweep: ~2.2s (p=0..0.68) -> 3) Temple rise & quote reveal: ~1.6s (p=0.68..1.0)
+    // -> 4) Temple Card hold: 5s -> 5) Brisk readable cruise through Welcome/Events/Footer
     const tourBtn = document.getElementById('tourBtn');
     let autoScrolling = false;
     let autoScrollRaf = null;
+    let autoScrollTimer = null;
+    let templeHoldDone = false;
+    let templeHoldUntil = 0;
+
     function updateTourBtn() {
       if (!tourBtn) return;
       tourBtn.textContent = autoScrolling ? '⏸' : '▶';
@@ -1706,24 +1777,57 @@
     }
     function stopAutoScroll() {
       autoScrolling = false;
+      if (autoScrollTimer) { clearInterval(autoScrollTimer); autoScrollTimer = null; }
       if (autoScrollRaf) { cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
       updateTourBtn();
     }
     function startAutoScroll() {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       if (autoScrolling) return;
+      if (autoScrollTimer) { clearInterval(autoScrollTimer); autoScrollTimer = null; }
       autoScrolling = true;
       updateTourBtn();
       let lastT = performance.now();
+      let virtualY = window.scrollY;
       function glide(now) {
         if (!autoScrolling) return;
         const dt = Math.min(48, now - lastT);
         lastT = now;
+        const heroEnd = Math.max(1, hero.offsetHeight - window.innerHeight);
         const maxY = document.documentElement.scrollHeight - window.innerHeight;
-        if (window.scrollY >= maxY - 2) { stopAutoScroll(); return; }
-        const inHero = window.scrollY < (hero.offsetHeight - window.innerHeight * 0.6);
-        const speed = inHero ? 0.42 : 0.22; // Brisk natural human scroll (~420px/s hero, ~220px/s reading)
-        window.scrollBy(0, dt * speed);
+        if (virtualY >= maxY - 2) { stopAutoScroll(); return; }
+
+        // If currently holding on Temple Card (5 seconds at end of Hero)
+        if (templeHoldUntil > 0) {
+          if (now < templeHoldUntil) {
+            autoScrollRaf = requestAnimationFrame(glide);
+            return;
+          }
+          templeHoldUntil = 0;
+          templeHoldDone = true;
+          virtualY = window.scrollY;
+        }
+
+        const pNow = virtualY / heroEnd;
+        if (pNow < 0.68) {
+          // Clouds close + Peacock flies across cleanly in ~2.2 seconds
+          virtualY += dt * (heroEnd * 0.68 / 2200);
+          window.scrollTo({ top: virtualY, behavior: 'instant' });
+        } else if (pNow < 1.0 && !templeHoldDone) {
+          // Temple rises + quote blurs in crisply in ~1.6 seconds
+          virtualY += dt * (heroEnd * 0.32 / 1600);
+          if (virtualY >= heroEnd) {
+            virtualY = heroEnd;
+            window.scrollTo({ top: heroEnd, behavior: 'instant' });
+            templeHoldUntil = now + 5000; // Hold Temple card for 5 seconds!
+          } else {
+            window.scrollTo({ top: virtualY, behavior: 'instant' });
+          }
+        } else {
+          // Ultra-calm, very slow readable glide through Welcome, Couple, Date, Events & Footer (~45px/s)
+          virtualY += dt * 0.045;
+          window.scrollTo({ top: virtualY, behavior: 'instant' });
+        }
         autoScrollRaf = requestAnimationFrame(glide);
       }
       autoScrollRaf = requestAnimationFrame(glide);
@@ -1731,7 +1835,7 @@
     if (tourBtn) {
       tourBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (autoScrolling) stopAutoScroll();
+        if (autoScrolling || autoScrollTimer) stopAutoScroll();
         else startAutoScroll();
       });
     }
@@ -1880,14 +1984,32 @@
       }
       function enterSite() {
         userMuted = false;
+        window.scrollTo({ top: 0, behavior: 'instant' });
         playMusic();
         pl.classList.add('done');
         document.documentElement.classList.remove('is-loading');
         document.body.classList.remove('is-loading');
+        document.body.classList.add('is-opened');
         if (tourBtn) tourBtn.classList.add('vis');
         readTargetP();
         if (!lerpRaf) lerpRaf = requestAnimationFrame(stepParallax);
-        setTimeout(startAutoScroll, 500);
+        templeHoldDone = false;
+        templeHoldUntil = 0;
+        if (tourBtn) { tourBtn.textContent = '⏸'; tourBtn.setAttribute('aria-label', 'Pause auto scroll'); }
+        // Sync directly to actual song time so Peacock bursts across right at 12.0s even after YT buffering!
+        const openedAt = performance.now();
+        autoScrollTimer = setInterval(() => {
+          let songT = 0;
+          try {
+            if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
+              songT = ytPlayer.getCurrentTime() || 0;
+            }
+          } catch (err) {}
+          const elapsed = performance.now() - openedAt;
+          if (songT >= 11.2 || (songT < 0.5 && elapsed >= 12000)) {
+            startAutoScroll();
+          }
+        }, 100);
       }
 
       if (openBtn) openBtn.addEventListener('click', enterSite);
