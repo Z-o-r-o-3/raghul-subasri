@@ -397,6 +397,74 @@
     @keyframes petalDrift { 0% { transform: translate(0, 0) rotate(-18deg); } 100% { transform: translate(-18px, 14px) rotate(26deg); } }
     @keyframes peacockGlide { from { transform: translateY(-4px) rotate(-2deg); } to { transform: translateY(5px) rotate(2deg); } }
 
+    /* Flock of White Doves (புறாக்கள்) soaring joyfully from behind Temple Gopuram */
+    .doves {
+      position: absolute;
+      left: 0; right: 0;
+      top: 0; bottom: 0;
+      z-index: 5;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: clamp(0, calc((var(--p) - 0.50) * 3.8), 1);
+    }
+    .dove {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      color: #FFFDF8;
+      filter: drop-shadow(0 2px 6px rgba(126, 16, 32, 0.22));
+      will-change: transform, opacity;
+      opacity: clamp(0, calc((var(--p) - 0.52) * 4.2), 0.96);
+    }
+    .dove svg { display: block; width: 100%; height: auto; animation: doveFlap 0.65s ease-in-out infinite alternate; }
+    @keyframes doveFlap {
+      from { transform: scaleY(1) rotate(-3deg); }
+      to   { transform: scaleY(0.68) rotate(3deg); }
+    }
+    /* Individual fan-out soar trajectories tied cleanly to scroll --p (0.52 -> 1.0) */
+    .dove.d1  { width: 34px; transform: translate3d(calc(-50% - (max(0, var(--p) - 0.50)) * 78vw),  calc(max(0, var(--p) - 0.50) * -96vh), 0); }
+    .dove.d2  { width: 28px; transform: translate3d(calc(-50% + (max(0, var(--p) - 0.50)) * 72vw),  calc(max(0, var(--p) - 0.50) * -102vh), 0); }
+    .dove.d3  { width: 40px; transform: translate3d(calc(-50% - (max(0, var(--p) - 0.50)) * 34vw),  calc(max(0, var(--p) - 0.50) * -86vh), 0); }
+    .dove.d4  { width: 38px; transform: translate3d(calc(-50% + (max(0, var(--p) - 0.50)) * 28vw),  calc(max(0, var(--p) - 0.50) * -92vh), 0); }
+    .dove.d5  { width: 24px; transform: translate3d(calc(-50% - (max(0, var(--p) - 0.50)) * 56vw),  calc(max(0, var(--p) - 0.50) * -118vh), 0); }
+    .dove.d6  { width: 26px; transform: translate3d(calc(-50% + (max(0, var(--p) - 0.50)) * 54vw),  calc(max(0, var(--p) - 0.50) * -114vh), 0); }
+    .dove.d7  { width: 20px; transform: translate3d(calc(-50% - (max(0, var(--p) - 0.50)) * 12vw),  calc(max(0, var(--p) - 0.50) * -122vh), 0); }
+    .dove.d8  { width: 22px; transform: translate3d(calc(-50% + (max(0, var(--p) - 0.50)) * 14vw),  calc(max(0, var(--p) - 0.50) * -108vh), 0); }
+    .dove.d9  { width: 30px; transform: translate3d(calc(-50% - (max(0, var(--p) - 0.52)) * 90vw),  calc(max(0, var(--p) - 0.52) * -74vh), 0); }
+    .dove.d10 { width: 30px; transform: translate3d(calc(-50% + (max(0, var(--p) - 0.52)) * 88vw),  calc(max(0, var(--p) - 0.52) * -78vh), 0); }
+    .dove.d11 { width: 18px; transform: translate3d(calc(-50% - (max(0, var(--p) - 0.54)) * 42vw),  calc(max(0, var(--p) - 0.54) * -68vh), 0); }
+    .dove.d12 { width: 18px; transform: translate3d(calc(-50% + (max(0, var(--p) - 0.54)) * 44vw),  calc(max(0, var(--p) - 0.54) * -64vh), 0); }
+    .dove.d2 svg, .dove.d5 svg, .dove.d8 svg  { animation-delay: -0.25s; }
+    .dove.d3 svg, .dove.d6 svg, .dove.d10 svg { animation-delay: -0.45s; }
+    .dove.d4 svg, .dove.d7 svg, .dove.d11 svg { animation-delay: -0.15s; }
+
+    /* Subtle Bottom-Right Auto-Scroll Tour Toggle */
+    .tourbtn {
+      position: fixed;
+      right: calc(14px + env(safe-area-inset-right));
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 88;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(185, 134, 32, 0.58);
+      background: rgba(255, 251, 243, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--em);
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 6px 18px rgba(84, 9, 20, 0.16);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.2s ease;
+    }
+    .tourbtn.vis { opacity: 0.95; pointer-events: auto; }
+    .tourbtn:active { transform: scale(0.92); }
+
     /* Rising Temple Gopuram (emerges out of parting clouds after peacock) */
     .temple {
       position: absolute;
@@ -754,7 +822,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .hp, .gold-sweep, .hint, .couple-art, .peacock img, .p-spark, .p-petal, .musicbtn.on .bars span, .flame, .mandala, .pl-lotus { animation: none !important; }
+      .hp, .gold-sweep, .hint, .couple-art, .peacock img, .p-spark, .p-petal, .musicbtn.on .bars span, .flame, .mandala, .pl-lotus, .dove svg { animation: none !important; }
       .rv { opacity: 1 !important; transform: none !important; }
     }
   </style>
@@ -785,6 +853,7 @@
     <span id="musicLbl" data-ta="இசை" data-en="Music">இசை</span>
   </button>
   <button id="lang" class="langbtn" type="button" aria-label="Switch language">English</button>
+  <button id="tourBtn" class="tourbtn" type="button" aria-label="Toggle auto scroll">⏸</button>
 
   <!-- 1) GRAND SLOW-SCROLL HERO -->
   <header id="top" class="hero">
@@ -823,6 +892,21 @@
       </div>
 
       <div class="tcloud tc-back" aria-hidden="true"></div>
+      <!-- Flock of White Doves soaring up from behind the Temple Gopuram -->
+      <div class="doves" aria-hidden="true">
+        <span class="dove d1"><svg viewBox="0 0 48 28" fill="currentColor"><path d="M24 18 C16 6, 4 4, 2 10 C8 11, 14 15, 19 20 L24 22 L29 20 C34 15, 40 11, 46 10 C44 4, 32 6, 24 18Z"/></svg></span>
+        <span class="dove d2"><svg viewBox="0 0 48 28" fill="currentColor"><path d="M24 18 C16 6, 4 4, 2 10 C8 11, 14 15, 19 20 L24 22 L29 20 C34 15, 40 11, 46 10 C44 4, 32 6, 24 18Z"/></svg></span>
+        <span class="dove d3"><svg viewBox="0 0 48 28" fill="currentColor"><path d="M24 18 C16 6, 4 4, 2 10 C8 11, 14 15, 19 20 L24 22 L29 20 C34 15, 40 11, 46 10 C44 4, 32 6, 24 18Z"/></svg></span>
+        <span class="dove d4"><svg viewBox="0 0 48 28" fill="currentColor"><path d="M24 18 C16 6, 4 4, 2 10 C8 11, 14 15, 19 20 L24 22 L29 20 C34 15, 40 11, 46 10 C44 4, 32 6, 24 18Z"/></svg></span>
+        <span class="dove d5"><svg viewBox="0 0 48 28" fill="currentColor"><path d="M24 18 C16 6, 4 4, 2 10 C8 11, 14 15, 19 20 L24 22 L29 20 C34 15, 40 11, 46 10 C44 4, 32 6, 24 18Z"/></svg></span>
+        <span class="dove d6"><svg viewBox="0 0 48 28" fill="currentColor"><path d="M24 18 C16 6, 4 4, 2 10 C8 11, 14 15, 19 20 L24 22 L29 20 C34 15, 40 11, 46 10 C44 4, 32 6, 24 18Z"/></svg></span>
+        <span class="dove d7"><svg viewBox="0 0 48 28" fill="currentColor"><path d="M24 18 C16 6, 4 4, 2 10 C8 11, 14 15, 19 20 L24 22 L29 20 C34 15, 40 11, 46 10 C44 4, 32 6, 24 18Z"/></svg></span>
+        <span class="dove d8"><svg viewBox="0 0 48 28" fill="currentColor"><path d="M24 18 C16 6, 4 4, 2 10 C8 11, 14 15, 19 20 L24 22 L29 20 C34 15, 40 11, 46 10 C44 4, 32 6, 24 18Z"/></svg></span>
+        <span class="dove d9"><svg viewBox="0 0 48 28" fill="currentColor"><path d="M24 18 C16 6, 4 4, 2 10 C8 11, 14 15, 19 20 L24 22 L29 20 C34 15, 40 11, 46 10 C44 4, 32 6, 24 18Z"/></svg></span>
+        <span class="dove d10"><svg viewBox="0 0 48 28" fill="currentColor"><path d="M24 18 C16 6, 4 4, 2 10 C8 11, 14 15, 19 20 L24 22 L29 20 C34 15, 40 11, 46 10 C44 4, 32 6, 24 18Z"/></svg></span>
+        <span class="dove d11"><svg viewBox="0 0 48 28" fill="currentColor"><path d="M24 18 C16 6, 4 4, 2 10 C8 11, 14 15, 19 20 L24 22 L29 20 C34 15, 40 11, 46 10 C44 4, 32 6, 24 18Z"/></svg></span>
+        <span class="dove d12"><svg viewBox="0 0 48 28" fill="currentColor"><path d="M24 18 C16 6, 4 4, 2 10 C8 11, 14 15, 19 20 L24 22 L29 20 C34 15, 40 11, 46 10 C44 4, 32 6, 24 18Z"/></svg></span>
+      </div>
       <div class="temple"><img src="assets/temple-gopuram.webp" alt="South Indian Temple Gopuram" /></div>
       <div class="tcloud tc-l" aria-hidden="true"></div>
       <div class="tcloud tc-r" aria-hidden="true"></div>
@@ -1027,31 +1111,49 @@
     smoothP = targetP;
     root.style.setProperty('--p', smoothP.toFixed(4));
 
-    // Gentle Auto-Scroll after opening (pauses immediately when user touches/scrolls)
+    // Guided Smooth Auto-Scroll Tour (faster cinematic cruise through Hero, readable glide through Welcome/Events!)
+    const tourBtn = document.getElementById('tourBtn');
     let autoScrolling = false;
     let autoScrollRaf = null;
+    function updateTourBtn() {
+      if (!tourBtn) return;
+      tourBtn.textContent = autoScrolling ? '⏸' : '▶';
+      tourBtn.setAttribute('aria-label', autoScrolling ? 'Pause auto scroll' : 'Resume auto scroll');
+    }
     function stopAutoScroll() {
       autoScrolling = false;
       if (autoScrollRaf) { cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
+      updateTourBtn();
     }
     function startAutoScroll() {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (autoScrolling) return;
       autoScrolling = true;
+      updateTourBtn();
       let lastT = performance.now();
       function glide(now) {
         if (!autoScrolling) return;
-        const dt = Math.min(50, now - lastT);
+        const dt = Math.min(48, now - lastT);
         lastT = now;
         const maxY = document.documentElement.scrollHeight - window.innerHeight;
         if (window.scrollY >= maxY - 2) { stopAutoScroll(); return; }
-        window.scrollBy(0, dt * 0.055); // Calm, readable ~55 px/sec cinematic glide
+        const inHero = window.scrollY < (hero.offsetHeight - window.innerHeight * 0.6);
+        const speed = inHero ? 0.14 : 0.068; // Cinematic 140px/s hero, calm 68px/s reading!
+        window.scrollBy(0, dt * speed);
         autoScrollRaf = requestAnimationFrame(glide);
       }
       autoScrollRaf = requestAnimationFrame(glide);
     }
-    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((ev) => {
+    if (tourBtn) {
+      tourBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (autoScrolling) stopAutoScroll();
+        else startAutoScroll();
+      });
+    }
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) => {
       window.addEventListener(ev, (e) => {
-        if (e.target && e.target.closest && e.target.closest('#preloader')) return;
+        if (e.target && e.target.closest && (e.target.closest('#preloader') || e.target.closest('#tourBtn') || e.target.closest('#musicBtn') || e.target.closest('#lang'))) return;
         stopAutoScroll();
       }, { passive: true });
     });
@@ -1168,9 +1270,10 @@
         pl.classList.add('done');
         document.documentElement.classList.remove('is-loading');
         document.body.classList.remove('is-loading');
+        if (tourBtn) tourBtn.classList.add('vis');
         readTargetP();
         if (!lerpRaf) lerpRaf = requestAnimationFrame(stepParallax);
-        setTimeout(startAutoScroll, 900);
+        setTimeout(startAutoScroll, 500);
       }
 
       if (openBtn) openBtn.addEventListener('click', enterSite);
