@@ -664,6 +664,39 @@
       transform: translate3d(calc((1 - clamp(0, (var(--p) - 0.54) * 2.4, 1)) * 26vw), 0, 0) scaleX(-1);
     }
 
+    /* Poetic Bilingual Quote floating in the sunlit sky above the Temple Gopuram */
+    .temple-quote {
+      position: absolute;
+      top: calc(20svh + env(safe-area-inset-top));
+      left: 50%;
+      z-index: 11;
+      width: min(88vw, 520px);
+      text-align: center;
+      padding: 0 0.8rem;
+      pointer-events: none;
+      transform: translate3d(-50%, calc((1 - clamp(0, (var(--p) - 0.58) * 3.0, 1)) * 18px), 0);
+      opacity: clamp(0, calc((var(--p) - 0.58) * 3.4), 1);
+      will-change: transform, opacity;
+    }
+    .temple-quote .tq-main {
+      font-family: 'Tiro Tamil', 'Cormorant Garamond', serif;
+      font-size: clamp(1.08rem, 4.3vw, 1.56rem);
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--emd);
+      text-shadow: 0 1px 0 rgba(255, 251, 240, 0.96), 0 2px 14px rgba(255, 246, 214, 0.92);
+    }
+    .temple-quote .tq-sub {
+      display: block;
+      margin-top: 0.28rem;
+      font-family: 'Tiro Tamil', 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(0.84rem, 3.2vw, 1.05rem);
+      font-weight: 500;
+      color: var(--agd);
+      text-shadow: 0 1px 10px rgba(255, 252, 242, 0.95);
+    }
+
     /* Real Watercolor Mango Leaf & Marigold Thoranam (மாவிலை தோரணம்) */
     .thoranam-hero {
       position: absolute;
@@ -1196,8 +1229,16 @@
       <div class="tcloud tc-r" aria-hidden="true"></div>
       <div class="tcloud tc-front" aria-hidden="true"></div>
 
-      <!-- Real Watercolor Mango Thoranam, Banana Trees, Royal Temple Elephants & Brass Kuthuvilakku Lamps -->
+      <!-- Real Watercolor Mango Thoranam, Temple Quote, Banana Trees, Royal Temple Elephants & Brass Kuthuvilakku Lamps -->
       <div class="thoranam-hero" aria-hidden="true"><img src="assets/thoranam.webp" alt="" /></div>
+      <div class="temple-quote">
+        <p class="tq-main"
+           data-ta="இரு மனங்கள் இணையும் இனிய தருணம்…"
+           data-en="Two hearts united by grace and love…">இரு மனங்கள் இணையும் இனிய தருணம்…</p>
+        <span class="tq-sub"
+              data-ta="அன்பின் இணைப்பில் அழகிய தொடக்கம்"
+              data-en="A timeless beginning under divine blessings">அன்பின் இணைப்பில் அழகிய தொடக்கம்</span>
+      </div>
       <div class="banana bl" aria-hidden="true"><img src="assets/banana-tree.webp" alt="" /></div>
       <div class="banana br" aria-hidden="true"><img src="assets/banana-tree.webp" alt="" /></div>
       <div class="elephant el" aria-hidden="true"><img src="assets/temple-elephant.webp" alt="" /></div>
