@@ -7,11 +7,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>திருமண அழைப்பிதழ் · M. ராகுல் &amp; S. சுபஸ்ரீ</title>
-  <meta name="description" content="M. ராகுல் &amp; S. சுபஸ்ரீ திருமண அழைப்பிதழ் — 08 பிப்ரவரி 2027, ஸ்ரீ சாய்ராம் AC திருமண மஹால், தென்பாக்கம், வென்னாங்குபட்டு." />
+  <meta name="description" content="M. ராகுல் &amp; S. சுபஸ்ரீ திருமண அழைப்பிதழ் — 08 பிப்ரவரி 2027, ஸ்ரீ சாய்ராம் AC திருமண மஹால், தேன்பாக்கம், வெண்ணாங்குபட்டு." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://z-o-r-o-3.github.io/raghul-subasri/" />
   <meta property="og:title" content="திருமண அழைப்பிதழ் · M. ராகுல் &amp; S. சுபஸ்ரீ" />
-  <meta property="og:description" content="08 பிப்ரவரி 2027 · ஸ்ரீ சாய்ராம் AC திருமண மஹால், தென்பாக்கம், வென்னாங்குபட்டு. அன்புடன் அழைக்கிறோம்!" />
+  <meta property="og:description" content="08 பிப்ரவரி 2027 · ஸ்ரீ சாய்ராம் AC திருமண மஹால், தேன்பாக்கம், வெண்ணாங்குபட்டு. அன்புடன் அழைக்கிறோம்!" />
   <meta property="og:image" content="https://z-o-r-o-3.github.io/raghul-subasri/assets/share-card.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://z-o-r-o-3.github.io/raghul-subasri/assets/share-card.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Jost:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Tiro+Tamil:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Jost:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@600;700&family=Tiro+Tamil:ital@0;1&display=swap" rel="stylesheet" />
   <style>
     :root {
       /* Royal Kanchipuram Maroon, Antique Temple Gold & Warm Silk Ivory */
@@ -29,8 +29,8 @@
       --card: #FFFDF8;
       --band1: #FCECE2;
       --band2: #F7DFD0;
-      --foot1: #F8E1D4;
-      --foot2: #EFC9B8;
+      --foot1: #F2D2C4;
+      --foot2: #5C0915;
       --em: #7E1020;       /* Royal Maroon-Red */
       --emd: #540914;      /* Deep Velvet Maroon */
       --eml: #A81C30;      /* Festive Silk Red */
@@ -110,57 +110,125 @@
       to   { background-position: -60% center; }
     }
 
-    /* ================= ROYAL MAROON & GOLD PRELOADER ================= */
+    /* ================= ROYAL KANCHIPURAM MAROON & GOLD PRELOADER ================= */
     #preloader {
       position: fixed;
       inset: 0;
       z-index: 9999;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1.15rem;
-      padding: 2rem;
+      padding: 1.5rem;
       text-align: center;
-      background: radial-gradient(circle at center, #7D1020 0%, #4E0812 66%, #31040A 100%);
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 38%, #8F1326 0%, #5B0915 58%, #2E040A 100%);
       color: #FFF7E4;
       transition: opacity 0.7s ease, visibility 0.7s ease;
     }
-    #preloader::before {
-      content: '';
+    #preloader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+    .pl-frame-outer {
       position: absolute;
       inset: 16px;
-      border: 1px solid rgba(244, 207, 103, 0.34);
-      border-radius: 18px;
+      border: 1px solid rgba(246, 212, 106, 0.42);
+      border-radius: 20px;
       pointer-events: none;
     }
-    #preloader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .pl-card {
+      position: relative;
+      z-index: 2;
+      width: min(360px, 88vw);
+      padding: 2.3rem 1.4rem 2.1rem;
+      border-radius: 26px;
+      border: 1.2px solid rgba(246, 212, 106, 0.36);
+      background: radial-gradient(circle at 50% 24%, rgba(154, 24, 44, 0.56) 0%, rgba(68, 7, 16, 0.72) 100%);
+      box-shadow: 0 24px 60px rgba(20, 2, 6, 0.55), inset 0 0 36px rgba(246, 212, 106, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.78rem;
+      overflow: hidden;
+    }
+
+    .pl-badge {
+      position: relative;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #FFE8A3;
+      padding: 0.28rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 212, 106, 0.42);
+      background: rgba(54, 5, 12, 0.42);
+    }
+    .pl-lotus-wrap {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      display: grid;
+      place-items: center;
+      margin-top: 0.25rem;
+    }
     .pl-lotus {
-      width: 60px; height: 60px;
+      width: 58px; height: 58px;
       color: #F6D46A;
-      filter: drop-shadow(0 0 18px rgba(246, 212, 106, 0.5));
+      filter: drop-shadow(0 0 18px rgba(246, 212, 106, 0.65));
       animation: plPulse 1.8s ease-in-out infinite alternate;
     }
-    @keyframes plPulse { from { transform: scale(0.94); opacity: 0.78; } to { transform: scale(1.06); opacity: 1; } }
+    @keyframes plPulse { from { transform: scale(0.94); opacity: 0.82; } to { transform: scale(1.07); opacity: 1; } }
     .pl-sub {
+      position: relative;
       font-family: 'Tiro Tamil', serif;
-      font-size: 0.88rem;
-      letter-spacing: 0.1em;
-      color: rgba(255, 232, 168, 0.88);
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      background: linear-gradient(110deg, #E2B340 0%, #FFF2B8 48%, #D69B24 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldPass 4.5s linear infinite;
+    }
+    .pl-div {
+      width: 140px;
+      height: 16px;
+      color: #F6D46A;
+      opacity: 0.72;
     }
     .pl-names {
-      font-family: 'Tiro Tamil', 'Cormorant Garamond', serif;
-      font-size: clamp(1.38rem, 5.5vw, 1.9rem);
+      position: relative;
+      font-family: 'Noto Serif Tamil', 'Cinzel', serif;
+      font-size: clamp(1.52rem, 6.2vw, 1.98rem);
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: 0.03em;
+      color: #FFF4CC;
+      text-shadow: 0 2px 16px rgba(246, 212, 106, 0.28);
+    }
+    .pl-names .pl-heart {
+      display: inline-block;
+      color: #FF8FA0;
+      font-family: sans-serif;
+      font-size: 0.72em;
+      margin: 0 0.25rem;
+      vertical-align: middle;
+    }
+    .pl-date-pill {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
-      color: #FFF0BE;
+      letter-spacing: 0.2em;
+      color: #FFE9AA;
+      margin-bottom: 0.35rem;
     }
     .pl-bar-wrap {
-      width: min(220px, 64vw);
-      height: 3px;
+      width: min(210px, 64vw);
+      height: 4px;
       border-radius: 999px;
-      background: rgba(255, 232, 163, 0.2);
+      background: rgba(255, 232, 163, 0.18);
       overflow: hidden;
+      border: 1px solid rgba(246, 212, 106, 0.22);
     }
     .pl-bar {
       width: 0%; height: 100%;
@@ -168,31 +236,50 @@
       background: linear-gradient(90deg, #C28A1B 0%, #FFE28A 55%, #FFFFFF 100%);
       transition: width 0.25s ease;
     }
-    .pl-text { font-size: 0.76rem; letter-spacing: 0.12em; color: rgba(255, 236, 194, 0.8); }
+    .pl-text { font-size: 0.74rem; letter-spacing: 0.1em; color: rgba(255, 236, 194, 0.82); }
     .pl-open {
-      margin-top: 0.85rem;
-      padding: 0.86rem 2.15rem;
+      margin-top: 0.55rem;
+      padding: 0.88rem 2.15rem;
       border-radius: 999px;
-      border: 1px solid rgba(255, 236, 168, 0.9);
-      background: linear-gradient(135deg, #D9A228 0%, #F6D46A 52%, #C28A1B 100%);
-      color: #4E0812;
+      border: 1.2px solid rgba(255, 240, 186, 0.95);
+      background: linear-gradient(135deg, #D9A228 0%, #FCE07D 52%, #C28A1B 100%);
+      color: #4A0712;
       font-family: 'Noto Sans Tamil', 'Jost', sans-serif;
       font-size: 0.92rem;
       font-weight: 700;
       letter-spacing: 0.03em;
       cursor: pointer;
       touch-action: manipulation;
-      box-shadow: 0 12px 30px rgba(246, 212, 106, 0.36);
+      box-shadow: 0 10px 28px rgba(246, 212, 106, 0.42);
       opacity: 0;
       transform: translateY(8px);
       pointer-events: none;
       transition: opacity 0.45s ease, transform 0.45s ease;
     }
-    .pl-open.ready { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .pl-open.ready {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      animation: plBtnGlow 2s ease-in-out infinite alternate;
+    }
+    @keyframes plBtnGlow {
+      from { box-shadow: 0 10px 24px rgba(246, 212, 106, 0.34); }
+      to   { box-shadow: 0 12px 38px rgba(246, 212, 106, 0.72); }
+    }
     .pl-open:active { transform: scale(0.96); }
 
-    /* Hidden Official YouTube Player */
-    #ytHost { position: fixed; width: 1px; height: 1px; left: -9999px; top: -9999px; opacity: 0; pointer-events: none; }
+    /* Official YouTube Player (on-screen 200x200 at ultra-low opacity so mobile/desktop browsers never suspend audio!) */
+    #ytHost {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      width: 200px;
+      height: 200px;
+      opacity: 0.001;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
 
     /* Floating Top Controls */
     .musicbtn, .langbtn {
@@ -228,8 +315,8 @@
     /* ================= 1) GRAND SLOW-SCROLL HERO ================= */
     .hero {
       position: relative;
-      height: 320vh;
-      height: 320svh;
+      height: 350vh;
+      height: 350svh;
       width: 100%;
     }
     .stage {
@@ -332,11 +419,11 @@
       100% { transform: translate3d(-16px, 92svh, 0) rotate(330deg); opacity: 0; }
     }
 
-    /* Celestial Mandala & Sunburst LOCKED concentric to Lord Murugan's golden head halo (48.2%, 30.8%) */
+    /* Celestial Mandala & Sunburst LOCKED concentric to Lord Murugan's golden head halo (49.95%, 29.6%) */
     .murugan-wrap .hero-mandala {
       position: absolute;
-      left: 48.2%;
-      top: 30.8%;
+      left: 49.95%;
+      top: 29.6%;
       z-index: -1;
       width: 112%;
       aspect-ratio: 1 / 1;
@@ -356,8 +443,8 @@
 
     .murugan-wrap .hero-rays {
       position: absolute;
-      left: 48.2%;
-      top: 30.8%;
+      left: 49.95%;
+      top: 29.6%;
       z-index: -2;
       width: 138%;
       aspect-ratio: 1 / 1;
@@ -589,18 +676,18 @@
     .tourbtn.vis { opacity: 0.95; pointer-events: auto; }
     .tourbtn:active { transform: scale(0.92); }
 
-    /* Rising Temple Gopuram (emerges bottom -> top as clouds part!) */
+    /* Rising Temple Gopuram (rises FIRST, completes by p ~ 0.73 so quote reveals cleanly after!) */
     .temple {
       position: absolute;
       left: 50%;
       bottom: 2%;
       z-index: 6;
-      width: min(76vw, 440px);
-      transform: translate3d(-50%, calc((1 - clamp(0, (var(--p) - 0.50) * 2.45, 1)) * 88vh), 0);
+      width: min(84vw, 470px);
+      transform: translate3d(-50%, calc((1 - clamp(0, (var(--p) - 0.44) * 3.4, 1)) * 84vh), 0);
       pointer-events: none;
       will-change: transform;
     }
-    .temple img { width: 100%; height: auto; max-height: 66svh; object-fit: contain; display: block; }
+    .temple img { width: 100%; height: auto; max-height: 62svh; object-fit: contain; display: block; }
 
     /* Parting Heavenly Clouds */
     .tcloud {
@@ -661,30 +748,31 @@
       transform: translate3d(calc((1 - clamp(0, (var(--p) - 0.54) * 2.4, 1)) * 26vw), 0, 0) scaleX(-1);
     }
 
-    /* Poetic Bilingual Quote mathematically dead-center in sky between Thoranam & Gopuram peak */
+    /* Poetic Bilingual Quote — blurs in & darkens smoothly AFTER Temple rises (p = 0.72 -> 0.96) */
     .temple-quote {
       position: absolute;
-      top: calc(24svh + env(safe-area-inset-top));
+      top: calc(36svh + env(safe-area-inset-top));
       left: 50%;
       z-index: 11;
-      width: min(86vw, 500px);
+      width: min(88vw, 480px);
       text-align: center;
-      padding: 0 0.8rem;
+      padding: 0 1rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       pointer-events: none;
-      transform: translate3d(-50%, calc(-50% + (1 - clamp(0, (var(--p) - 0.58) * 3.0, 1)) * 16px), 0);
-      opacity: clamp(0, calc((var(--p) - 0.58) * 3.4), 1);
-      will-change: transform, opacity;
+      transform: translate3d(-50%, calc(-50% + clamp(0px, calc((0.88 - var(--p)) * 88px), 14px)), 0);
+      opacity: clamp(0, calc((var(--p) - 0.72) * 6.2), 1);
+      filter: blur(clamp(0px, calc((0.84 - var(--p)) * 21px), 2.5px));
+      will-change: transform, opacity, filter;
     }
     .temple-quote .tq-main {
       font-family: 'Tiro Tamil', 'Cormorant Garamond', serif;
       font-size: clamp(1.08rem, 4.3vw, 1.56rem);
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.55;
-      color: var(--emd);
+      color: #420710;
       text-shadow: 0 1px 0 rgba(255, 251, 240, 0.96), 0 2px 14px rgba(255, 246, 214, 0.92);
     }
     .temple-quote .tq-sub {
@@ -693,8 +781,8 @@
       font-family: 'Tiro Tamil', 'Cormorant Garamond', serif;
       font-style: italic;
       font-size: clamp(0.84rem, 3.2vw, 1.05rem);
-      font-weight: 500;
-      color: var(--agd);
+      font-weight: 600;
+      color: #704606;
       text-shadow: 0 1px 10px rgba(255, 252, 242, 0.95);
     }
 
@@ -711,15 +799,15 @@
     }
     .thoranam-hero img { width: 100%; height: auto; display: block; }
 
-    /* Royal Temple Elephants (கோவில் யானைகள்) flanking Banana Trees with joyful trunk sway */
+    /* Royal Temple Elephants grounded right at the Banana Tree base line */
     .elephant {
       position: absolute;
-      bottom: 1%;
-      z-index: 8;
-      width: min(30vw, 175px);
+      bottom: -1%;
+      z-index: 10;
+      width: min(29vw, 155px);
       pointer-events: none;
       will-change: transform, opacity;
-      opacity: clamp(0, calc((var(--p) - 0.58) * 3.8), 1);
+      opacity: clamp(0, calc((var(--p) - 0.52) * 4.2), 1);
     }
     .elephant img {
       width: 100%; height: auto; display: block;
@@ -727,12 +815,12 @@
       animation: elephantSway 2.8s ease-in-out infinite alternate;
     }
     .elephant.el {
-      left: clamp(2px, 3vw, 48px);
-      transform: translate3d(calc((1 - clamp(0, (var(--p) - 0.58) * 2.5, 1)) * -28vw), 0, 0);
+      left: max(-2%, -8px);
+      transform: translate3d(calc((1 - clamp(0, (var(--p) - 0.52) * 2.8, 1)) * -28vw), 0, 0);
     }
     .elephant.er {
-      right: clamp(2px, 3vw, 48px);
-      transform: translate3d(calc((1 - clamp(0, (var(--p) - 0.58) * 2.5, 1)) * 28vw), 0, 0) scaleX(-1);
+      right: max(-2%, -8px);
+      transform: translate3d(calc((1 - clamp(0, (var(--p) - 0.52) * 2.8, 1)) * 28vw), 0, 0) scaleX(-1);
     }
     .elephant.er img { animation-delay: -1.3s; }
     @keyframes elephantSway {
@@ -740,18 +828,19 @@
       to   { transform: rotate(2.6deg) translateY(-3px); }
     }
 
-    /* Real Watercolor Standing Brass Kuthuvilakku Lamps (குத்துவிளக்கு) */
+    /* Real Watercolor Standing Brass Kuthuvilakku Lamps flanking the Gopuram doorway symmetrically */
     .vilakku {
       position: absolute;
       bottom: 2%;
-      z-index: 9;
-      width: min(17vw, 88px);
+      left: 50%;
+      z-index: 11;
+      width: min(11vw, 52px);
       pointer-events: none;
-      opacity: clamp(0, calc((var(--p) - 0.64) * 3.6), 1);
+      opacity: clamp(0, calc((var(--p) - 0.56) * 3.8), 1);
     }
     .vilakku img { width: 100%; height: auto; display: block; }
-    .vilakku.vl { left: clamp(8px, 11vw, 130px); }
-    .vilakku.vr { right: clamp(8px, 11vw, 130px); transform: scaleX(-1); }
+    .vilakku.vl { transform: translateX(calc(-100% - min(12vw, 48px))); }
+    .vilakku.vr { transform: translateX(min(12vw, 48px)) scaleX(-1); }
 
     .tree {
       position: absolute;
@@ -769,10 +858,10 @@
     .mist {
       position: absolute;
       left: 0; right: 0; bottom: 0;
-      height: 22vh;
-      z-index: 9;
+      height: 11vh;
+      z-index: 4;
       pointer-events: none;
-      background: linear-gradient(180deg, rgba(255, 248, 238, 0) 0%, rgba(255, 248, 238, 0.85) 70%, var(--paper) 100%);
+      background: linear-gradient(180deg, rgba(255, 248, 238, 0) 0%, rgba(255, 248, 238, 0.72) 65%, var(--paper) 100%);
     }
 
     .hint {
@@ -813,8 +902,87 @@
       background: linear-gradient(180deg, var(--band1) 0%, var(--band2) 55%, var(--paper) 100%);
     }
     .sec.foot {
-      background: linear-gradient(180deg, var(--paper) 0%, var(--foot1) 52%, var(--foot2) 100%);
-      padding-bottom: calc(4.2rem + env(safe-area-inset-bottom));
+      background: linear-gradient(180deg,
+        var(--paper) 0%,
+        #F7DFD2 34%,
+        #E4B4A9 56%,
+        #9E1A2E 80%,
+        #520713 100%);
+      padding-bottom: calc(4.8rem + env(safe-area-inset-bottom));
+    }
+    /* Royal Kanchipuram Gold Ornaments flowing softly in the deep red Footer background */
+    .foot-gold-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 48%, rgba(0,0,0,0.5) 70%, #000 88%, #000 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, transparent 48%, rgba(0,0,0,0.5) 70%, #000 88%, #000 100%);
+    }
+    .foot-zari {
+      position: absolute;
+      inset: -12px -68px 0 -68px;
+      opacity: 0.24;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='68' viewBox='0 0 68 68'%3E%3Cg fill='none' stroke='%23F6D46A' stroke-width='0.9'%3E%3Cpath d='M34 4 L64 34 L34 64 L4 34 Z' opacity='0.75'/%3E%3Cpath d='M34 15 L53 34 L34 53 L15 34 Z' opacity='0.45'/%3E%3Ccircle cx='34' cy='34' r='4.2' fill='%23F6D46A' fill-opacity='0.35'/%3E%3Ccircle cx='0' cy='0' r='3.2' fill='%23F6D46A' fill-opacity='0.28'/%3E%3Ccircle cx='68' cy='0' r='3.2' fill='%23F6D46A' fill-opacity='0.28'/%3E%3Ccircle cx='0' cy='68' r='3.2' fill='%23F6D46A' fill-opacity='0.28'/%3E%3Ccircle cx='68' cy='68' r='3.2' fill='%23F6D46A' fill-opacity='0.28'/%3E%3Cpath d='M34 23 C36 28 38 30 43 34 C38 38 36 40 34 45 C32 40 30 38 25 34 C30 30 32 28 34 23Z' fill='%23FFE8A3' fill-opacity='0.18'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 68px 68px;
+      will-change: transform;
+      animation: zariDrift 26s linear infinite;
+    }
+    @keyframes zariDrift {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(68px, 0, 0); }
+    }
+    .foot-gold-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg,
+        transparent 18%,
+        rgba(246, 212, 106, 0.14) 44%,
+        rgba(255, 240, 178, 0.22) 50%,
+        rgba(246, 212, 106, 0.12) 56%,
+        transparent 82%);
+      background-size: 220% 100%;
+      will-change: background-position;
+      animation: zariSheen 9.5s ease-in-out infinite alternate;
+    }
+    @keyframes zariSheen {
+      from { background-position: 100% 0; }
+      to   { background-position: 0% 0; }
+    }
+    .foot-spark {
+      position: absolute;
+      bottom: 8px;
+      color: #F6D46A;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: footFloat linear infinite;
+    }
+    .foot-spark.s1 { left: 8%;  width: 14px; height: 14px; animation-duration: 9.5s;  animation-delay: -1s; }
+    .foot-spark.s2 { left: 19%; width: 10px; height: 10px; animation-duration: 11.2s; animation-delay: -4.5s; }
+    .foot-spark.s3 { left: 32%; width: 12px; height: 12px; animation-duration: 10.4s; animation-delay: -7s; }
+    .foot-spark.s4 { left: 48%; width: 15px; height: 15px; animation-duration: 12.0s; animation-delay: -2.2s; }
+    .foot-spark.s5 { left: 64%; width: 10px; height: 10px; animation-duration: 9.8s;  animation-delay: -5.8s; }
+    .foot-spark.s6 { left: 77%; width: 14px; height: 14px; animation-duration: 11.5s; animation-delay: -3.1s; }
+    .foot-spark.s7 { left: 89%; width: 11px; height: 11px; animation-duration: 10.6s; animation-delay: -8.2s; }
+    .foot-spark.s8 { left: 41%; width: 9px;  height: 9px;  animation-duration: 8.8s;  animation-delay: -0.5s; }
+    @keyframes footFloat {
+      0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(0.75); opacity: 0; }
+      18%  { opacity: 0.78; }
+      65%  { opacity: 0.55; }
+      100% { transform: translate3d(12px, -310px, 0) rotate(42deg) scale(1.1); opacity: 0; }
+    }
+    .foot-zari-border {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 22px;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.72;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='22' viewBox='0 0 48 22'%3E%3Cpath d='M0 22 L12 6 L24 22 L36 6 L48 22' fill='none' stroke='%23F6D46A' stroke-width='1.2'/%3E%3Ccircle cx='12' cy='4' r='2' fill='%23FFE8A3'/%3E%3Ccircle cx='36' cy='4' r='2' fill='%23FFE8A3'/%3E%3Ccircle cx='24' cy='15' r='1.6' fill='%23F6D46A'/%3E%3Cline x1='0' y1='21' x2='48' y2='21' stroke='%23F6D46A' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-size: 48px 22px;
+      background-repeat: repeat-x;
+      background-position: bottom center;
     }
     .in { position: relative; z-index: 4; max-width: 680px; margin: 0 auto; text-align: center; }
 
@@ -846,8 +1014,27 @@
     }
     .orn { width: min(230px, 62%); height: 22px; margin: 2.1rem auto; display: block; color: var(--ag); opacity: 0.88; }
 
-    .rv { opacity: 0; transform: translateY(18px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.22,.8,.28,1); }
-    .rv.v { opacity: 1; transform: none; }
+    .rv {
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(2px);
+      transition: opacity 0.48s ease, transform 0.56s cubic-bezier(.22,.8,.28,1), filter 0.36s ease;
+      will-change: opacity, transform, filter;
+    }
+    .rv.v { opacity: 1; transform: none; filter: none; will-change: auto; }
+
+    /* Full unclipped Thoranam canopies for Events & Footer */
+    #events, footer.sec.foot { overflow: visible; z-index: 8; }
+    .thoranam-full {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: min(100vw, 920px);
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .thoranam-full img { width: 100%; height: auto; display: block; }
 
     /* ================= 2) WELCOME (WITH THORANAM + FRONT DIYA TRIO!) ================= */
     #welcome {
@@ -923,9 +1110,9 @@
       max-width: 340px;
       padding: 1.4rem 1.1rem 1rem;
       border-radius: 26px;
-      background: radial-gradient(circle at 50% 42%, rgba(255, 250, 240, 0.94) 0%, rgba(247, 224, 210, 0.52) 100%);
-      border: 1.5px solid rgba(185, 134, 32, 0.42);
-      box-shadow: 0 18px 42px rgba(84, 9, 20, 0.12);
+      background: radial-gradient(circle at 50% 42%, rgba(255, 251, 242, 0.98) 0%, rgba(250, 232, 218, 0.92) 100%);
+      border: 1.5px solid rgba(246, 212, 106, 0.72);
+      box-shadow: 0 22px 48px rgba(32, 2, 8, 0.36);
     }
     .foot-couple-img {
       width: 100%;
@@ -952,20 +1139,29 @@
 
     .names-wrap { margin: 0.4rem auto 3rem; }
     .names {
-      font-family: 'Great Vibes', cursive;
-      font-weight: 400;
-      font-size: clamp(2.5rem, 11vw, 4.4rem);
+      font-family: 'Cinzel', 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 8.2vw, 3.3rem);
+      letter-spacing: 0.04em;
       color: var(--em);
-      line-height: 1.25;
+      line-height: 1.28;
     }
-    html[lang="ta"] .names { font-size: clamp(1.95rem, 7.6vw, 3.15rem); font-weight: 700; line-height: 1.48; }
+    html[lang="ta"] .names {
+      font-family: 'Noto Serif Tamil', 'Tiro Tamil', serif;
+      font-size: clamp(1.9rem, 7.6vw, 3.05rem);
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      line-height: 1.5;
+    }
     .names .nm-line { display: block; }
     .names .amp { display: block; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.56em; color: var(--ag); margin: 0.3em 0; }
 
     .par { display: grid; grid-template-columns: 1fr; gap: 2.2rem; max-width: 480px; margin: 0 auto; }
     .par-col + .par-col { padding-top: 2rem; border-top: 1px solid rgba(185, 134, 32, 0.35); }
     .par-role { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--agd); margin-bottom: 0.5rem; }
-    .par-names { font-family: 'Cormorant Garamond', serif; font-size: clamp(1rem, 4.1vw, 1.24rem); font-weight: 600; color: var(--em); line-height: 1.68; }
+    .par-names { font-family: 'Cormorant Garamond', serif; font-size: clamp(0.94rem, 3.9vw, 1.18rem); font-weight: 600; color: var(--em); line-height: 1.78; }
+    .par-names .pn-line { display: block; white-space: nowrap; }
+    .par-names .pn-rel { display: block; font-size: 0.88em; color: var(--muted); font-weight: 500; margin-top: 0.15rem; }
 
     /* ================= 3) DATE WITH REAL SACRED GOLD KOLAM MANDALA ================= */
     /* Mandala anchored dead-center inside .num-box behind "08" */
@@ -1075,11 +1271,11 @@
     .fam { font-size: 0.92rem; color: var(--ink); line-height: 1.85; margin-bottom: 1.8rem; }
     .foot h3 { font-family: 'Great Vibes', cursive; font-size: clamp(1.8rem, 7vw, 2.6rem); color: var(--em); margin-bottom: 2rem; }
     .foot .heart { color: #C91D37; font-family: sans-serif; font-size: 0.72em; vertical-align: middle; }
-    .visit-cnt { margin-top: 1.4rem; font-size: 0.76rem; color: var(--muted); letter-spacing: 0.04em; opacity: 0; transition: opacity 0.6s ease; }
-    .visit-cnt.show { opacity: 0.85; }
+    .visit-cnt { margin-top: 1.4rem; font-size: 0.76rem; color: #540914; font-weight: 500; letter-spacing: 0.04em; opacity: 0; transition: opacity 0.6s ease; }
+    .visit-cnt.show { opacity: 0.88; }
 
     @media (min-width: 720px) {
-      .hero { height: 340vh; }
+      .hero { height: 360vh; }
       .sec { padding: 6rem 2rem; }
       #welcome { padding-top: 13.5rem; }
       .par { grid-template-columns: 1fr 1fr; max-width: 760px; gap: 3rem; }
@@ -1098,26 +1294,41 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .hp, .gold-sweep, .hint, .couple-art, .peacock img, .p-spark, .p-petal, .musicbtn.on .bars span, .flame, .mandala, .pl-lotus, .dove svg, .hero-mandala img, .hero-rays, .hs, .elephant img, .couple-halo { animation: none !important; }
-      .rv { opacity: 1 !important; transform: none !important; }
+      .hp, .gold-sweep, .hint, .couple-art, .peacock img, .p-spark, .p-petal, .musicbtn.on .bars span, .flame, .mandala, .pl-lotus, .pl-open.ready, .pl-sub, .dove svg, .hero-mandala img, .hero-rays, .hs, .elephant img, .couple-halo, .foot-zari, .foot-gold-sheen, .foot-spark { animation: none !important; }
+      .rv { opacity: 1 !important; transform: none !important; filter: none !important; }
+      .temple-quote { filter: none !important; }
     }
   </style>
 </head>
 <body class="is-loading">
 
-  <!-- Royal Maroon & Gold Full-Asset Preloader -->
+  <!-- Royal Kanchipuram Maroon & Gold Full-Asset Preloader -->
   <div id="preloader" role="status" aria-label="Loading invitation">
-    <svg class="pl-lotus" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M32 10 C39 21, 39 32, 32 42 C25 32, 25 21, 32 10Z" fill="rgba(246,212,106,0.16)"/>
-      <path d="M32 42 C18 39, 10 30, 8 19 C20 22, 28 31, 32 42Z" fill="rgba(246,212,106,0.12)"/>
-      <path d="M32 42 C46 39, 54 30, 56 19 C44 22, 36 31, 32 42Z" fill="rgba(246,212,106,0.12)"/>
-      <path d="M16 48 Q32 56 48 48" />
-    </svg>
-    <div class="pl-sub">ஓம் ஶ்ரீ முருகன் துணை</div>
-    <div class="pl-names">M. ராகுல் ♥ S. சுபஸ்ரீ</div>
-    <div class="pl-bar-wrap"><div id="plBar" class="pl-bar"></div></div>
-    <div id="plText" class="pl-text">தயாராகிறது… 0%</div>
-    <button id="plOpen" class="pl-open" type="button">♪ அழைப்பிதழைத் திறக்க · Open</button>
+    <div class="pl-frame-outer" aria-hidden="true"></div>
+
+    <div class="pl-card">
+      <div class="pl-badge">திருமண அழைப்பிதழ் · Wedding</div>
+      <div class="pl-lotus-wrap" aria-hidden="true">
+        <svg class="pl-lotus" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 10 C39 21, 39 32, 32 42 C25 32, 25 21, 32 10Z" fill="rgba(246,212,106,0.22)"/>
+          <path d="M32 42 C18 39, 10 30, 8 19 C20 22, 28 31, 32 42Z" fill="rgba(246,212,106,0.14)"/>
+          <path d="M32 42 C46 39, 54 30, 56 19 C44 22, 36 31, 32 42Z" fill="rgba(246,212,106,0.14)"/>
+          <path d="M16 48 Q32 56 48 48" />
+          <circle cx="32" cy="54" r="2" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="pl-sub">ஓம் ஶ்ரீ முருகன் துணை</div>
+      <svg class="pl-div" viewBox="0 0 140 16" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+        <line x1="6" y1="8" x2="58" y2="8" opacity="0.65"/>
+        <line x1="82" y1="8" x2="134" y2="8" opacity="0.65"/>
+        <path d="M70 2 L75 8 L70 14 L65 8 Z" fill="rgba(246,212,106,0.35)"/>
+      </svg>
+      <div class="pl-names">M. ராகுல்<span class="pl-heart">♥</span>S. சுபஸ்ரீ</div>
+      <div class="pl-date-pill">08 · 02 · 2027</div>
+      <div class="pl-bar-wrap"><div id="plBar" class="pl-bar"></div></div>
+      <div id="plText" class="pl-text">தயாராகிறது… 0%</div>
+      <button id="plOpen" class="pl-open" type="button">♪ அழைப்பிதழைத் திறக்க · Open</button>
+    </div>
   </div>
 
   <!-- Hidden Official YouTube Audio Player (IkUuR40sxxc at full 100% volume) -->
@@ -1234,8 +1445,8 @@
       <div class="thoranam-hero" aria-hidden="true"><img src="assets/thoranam.webp" alt="" /></div>
       <div class="temple-quote">
         <p class="tq-main"
-           data-ta="இரு மனங்கள் இணையும் இனிய தருணம்…"
-           data-en="Two hearts united by grace and love…">இரு மனங்கள் இணையும் இனிய தருணம்…</p>
+           data-ta="இரு மனங்கள் இணையும்<br/>இனிய தருணம்…"
+           data-en="Two hearts united<br/>by grace and love…">இரு மனங்கள் இணையும்<br/>இனிய தருணம்…</p>
         <span class="tq-sub"
               data-ta="அன்பின் இணைப்பில் அழகிய தொடக்கம்"
               data-en="A timeless beginning under divine blessings">அன்பின் இணைப்பில் அழகிய தொடக்கம்</span>
@@ -1321,11 +1532,23 @@
       <div class="par rv">
         <div class="par-col">
           <div class="par-role" data-ta="மணமகன்" data-en="The Groom">மணமகன்</div>
-          <div class="par-names" data-ta="திரு. A. மாரிமுத்து – திருமதி. M. புஷ்பலதா ஆகியோரின் மகன்" data-en="Son of Mr. A. Marimuthu &amp; Mrs. M. Pushpalatha">திரு. A. மாரிமுத்து – திருமதி. M. புஷ்பலதா ஆகியோரின் மகன்</div>
+          <div class="par-names"
+               data-ta="<span class='pn-line'>திரு. A. மாரிமுத்து</span><span class='pn-line'>திருமதி. M. புஷ்பலதா</span><span class='pn-rel'>ஆகியோரின் மகன்</span>"
+               data-en="<span class='pn-rel'>Son of</span><span class='pn-line'>Mr. A. Marimuthu</span><span class='pn-line'>Mrs. M. Pushpalatha</span>">
+            <span class="pn-line">திரு. A. மாரிமுத்து</span>
+            <span class="pn-line">திருமதி. M. புஷ்பலதா</span>
+            <span class="pn-rel">ஆகியோரின் மகன்</span>
+          </div>
         </div>
         <div class="par-col">
           <div class="par-role" data-ta="மணமகள்" data-en="The Bride">மணமகள்</div>
-          <div class="par-names" data-ta="திரு. T. சுப்பிரமணியன் – திருமதி. S. பரமேஸ்வரி ஆகியோரின் மகள்" data-en="Daughter of Mr. T. Subramaniyan &amp; Mrs. S. Parameswari">திரு. T. சுப்பிரமணியன் – திருமதி. S. பரமேஸ்வரி ஆகியோரின் மகள்</div>
+          <div class="par-names"
+               data-ta="<span class='pn-line'>திரு. T. சுப்பிரமணியன்</span><span class='pn-line'>திருமதி. S. பரமேஸ்வரி</span><span class='pn-rel'>ஆகியோரின் மகள்</span>"
+               data-en="<span class='pn-rel'>Daughter of</span><span class='pn-line'>Mr. T. Subramaniyan</span><span class='pn-line'>Mrs. S. Parameswari</span>">
+            <span class="pn-line">திரு. T. சுப்பிரமணியன்</span>
+            <span class="pn-line">திருமதி. S. பரமேஸ்வரி</span>
+            <span class="pn-rel">ஆகியோரின் மகள்</span>
+          </div>
         </div>
       </div>
     </div>
@@ -1351,9 +1574,9 @@
 
   <!-- 4) VENUE CARDS -->
   <section id="events" class="sec">
-    <!-- UNIQUE Crimson Rose, Marigold & Gold Tassel Thoranam for Events Section -->
-    <div class="canopy-wrap" aria-hidden="true" style="top:-10px;opacity:0.9"><div class="canopy"><img src="assets/thoranam-rose.webp" alt="" /></div></div>
-    <div class="in" style="padding-top:3.2rem">
+    <!-- UNIQUE Crimson Rose, Marigold & Gold Tassel Thoranam (100% unclipped!) -->
+    <div class="thoranam-full" aria-hidden="true"><img src="assets/thoranam-rose.webp" alt="" /></div>
+    <div class="in" style="padding-top:clamp(6.8rem, 26vw, 11rem)">
       <h2 class="sh gold-sweep rv" data-ta="நிகழ்வு &amp; இடம்" data-en="Celebration &amp; Venue">நிகழ்வு &amp; இடம்</h2>
 
       <svg class="orn rv" viewBox="0 0 240 22" fill="none" aria-hidden="true">
@@ -1377,7 +1600,7 @@
           <p class="dt" data-ta="திங்கள், 8 பிப்ரவரி 2027" data-en="Monday, 8 February 2027">திங்கள், 8 பிப்ரவரி 2027</p>
           <span class="tm" data-ta="காலை 6:00 – 7:30 மணி" data-en="6:00 AM – 7:30 AM">காலை 6:00 – 7:30 மணி</span>
           <a class="vn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sri+SaiRam+Mahal+Vennangupattu+Thenpakkam+603304" target="_blank" rel="noopener" data-ta="ஸ்ரீ சாய்ராம் AC திருமண மஹால்" data-en="Sri Sairam AC Thirumana Mahal">ஸ்ரீ சாய்ராம் AC திருமண மஹால்</a>
-          <div><a class="addr" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sri+SaiRam+Mahal+Vennangupattu+Thenpakkam+603304" target="_blank" rel="noopener" data-ta="தென்பாக்கம், வென்னாங்குபட்டு, தமிழ்நாடு 603304" data-en="Thenpakkam, Vennangupattu, Tamil Nadu 603304">தென்பாக்கம், வென்னாங்குபட்டு, தமிழ்நாடு 603304</a></div>
+          <div><a class="addr" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sri+SaiRam+Mahal+Vennangupattu+Thenpakkam+603304" target="_blank" rel="noopener" data-ta="தேன்பாக்கம், வெண்ணாங்குபட்டு, தமிழ்நாடு 603304" data-en="Thenpakkam, Vennangupattu, Tamil Nadu 603304">தேன்பாக்கம், வெண்ணாங்குபட்டு, தமிழ்நாடு 603304</a></div>
           <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sri+SaiRam+Mahal+Vennangupattu+Thenpakkam+603304" target="_blank" rel="noopener" data-ta="வழி அறிய · Google Maps" data-en="Get Directions · Maps">வழி அறிய · Google Maps</a>
         </article>
 
@@ -1394,9 +1617,9 @@
           </div>
           <h3 data-ta="வரவேற்பு விழா" data-en="Reception">வரவேற்பு விழா</h3>
           <p class="dt" data-ta="ஞாயிறு, 7 பிப்ரவரி 2027" data-en="Sunday, 7 February 2027">ஞாயிறு, 7 பிப்ரவரி 2027</p>
-          <span class="tm" data-ta="மாலை 6:30 மணி முதல்" data-en="6:30 PM onwards">மாலை 6:30 மணி முதல்</span>
+          <span class="tm" data-ta="இரவு 7:30 மணி முதல்" data-en="7:30 PM onwards">இரவு 7:30 மணி முதல்</span>
           <a class="vn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sri+SaiRam+Mahal+Vennangupattu+Thenpakkam+603304" target="_blank" rel="noopener" data-ta="ஸ்ரீ சாய்ராம் AC திருமண மஹால்" data-en="Sri Sairam AC Thirumana Mahal">ஸ்ரீ சாய்ராம் AC திருமண மஹால்</a>
-          <div><a class="addr" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sri+SaiRam+Mahal+Vennangupattu+Thenpakkam+603304" target="_blank" rel="noopener" data-ta="தென்பாக்கம், வென்னாங்குபட்டு, தமிழ்நாடு 603304" data-en="Thenpakkam, Vennangupattu, Tamil Nadu 603304">தென்பாக்கம், வென்னாங்குபட்டு, தமிழ்நாடு 603304</a></div>
+          <div><a class="addr" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sri+SaiRam+Mahal+Vennangupattu+Thenpakkam+603304" target="_blank" rel="noopener" data-ta="தேன்பாக்கம், வெண்ணாங்குபட்டு, தமிழ்நாடு 603304" data-en="Thenpakkam, Vennangupattu, Tamil Nadu 603304">தேன்பாக்கம், வெண்ணாங்குபட்டு, தமிழ்நாடு 603304</a></div>
           <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sri+SaiRam+Mahal+Vennangupattu+Thenpakkam+603304" target="_blank" rel="noopener" data-ta="வழி அறிய · Google Maps" data-en="Get Directions · Maps">வழி அறிய · Google Maps</a>
         </article>
       </div>
@@ -1405,8 +1628,23 @@
 
   <!-- 5) FOOTER -->
   <footer class="sec foot">
-    <div class="canopy-wrap" aria-hidden="true" style="top:-8px;opacity:0.9"><div class="canopy"><img src="assets/thoranam.webp" alt="" /></div></div>
-    <div class="in" style="padding-top:2.8rem">
+    <!-- Subtle Flowing Kanchipuram Gold Ornaments in the Deep Red Bottom Background -->
+    <div class="foot-gold-bg" aria-hidden="true">
+      <div class="foot-zari"></div>
+      <div class="foot-gold-sheen"></div>
+      <svg class="foot-spark s1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>
+      <svg class="foot-spark s2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>
+      <svg class="foot-spark s3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>
+      <svg class="foot-spark s4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>
+      <svg class="foot-spark s5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>
+      <svg class="foot-spark s6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>
+      <svg class="foot-spark s7" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>
+      <svg class="foot-spark s8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>
+    </div>
+    <div class="foot-zari-border" aria-hidden="true"></div>
+    <!-- Mango Leaf, Marigold & Jasmine Thoranam (100% unclipped!) -->
+    <div class="thoranam-full" aria-hidden="true"><img src="assets/thoranam.webp" alt="" /></div>
+    <div class="in" style="padding-top:clamp(6.8rem, 26vw, 11rem)">
       <p class="quote rv" data-ta="உங்கள் வருகையும் ஆசிகளுமே எங்களுக்குப் பெரிய பரிசு." data-en="Your presence and blessings are the greatest gift.">உங்கள் வருகையும் ஆசிகளுமே எங்களுக்குப் பெரிய பரிசு.</p>
       <p class="script-love gold-sweep rv" data-ta="அன்புடனும் நன்றியுடனும்" data-en="With love and gratitude">அன்புடனும் நன்றியுடனும்</p>
       <p class="fam rv"
@@ -1546,10 +1784,23 @@
     document.head.appendChild(ytScript);
 
     window.onYouTubeIframeAPIReady = function () {
+      const pv = {
+        autoplay: 0,
+        controls: 0,
+        loop: 1,
+        playlist: YT_VIDEO_ID,
+        playsinline: 1,
+        modestbranding: 1,
+        rel: 0,
+        enablejsapi: 1
+      };
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        pv.origin = location.origin;
+      }
       ytPlayer = new YT.Player('ytPlayer', {
-        height: '1', width: '1',
+        height: '200', width: '200',
         videoId: YT_VIDEO_ID,
-        playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: YT_VIDEO_ID, playsinline: 1, modestbranding: 1, rel: 0 },
+        playerVars: pv,
         events: {
           onReady: (e) => {
             ytReady = true;
@@ -1560,6 +1811,9 @@
             if (e.data === YT.PlayerState.PLAYING) { isPlaying = true; musicBtn.classList.add('on'); }
             else if (e.data === YT.PlayerState.PAUSED) { isPlaying = false; musicBtn.classList.remove('on'); }
             else if (e.data === YT.PlayerState.ENDED) { try { e.target.seekTo(0); e.target.playVideo(); } catch (err) {} }
+          },
+          onError: (e) => {
+            console.warn('YouTube player error:', e.data);
           }
         }
       });
@@ -1572,6 +1826,20 @@
         try { ytPlayer.setVolume(TARGET_VOL); ytPlayer.unMute(); ytPlayer.playVideo(); } catch (err) {}
       }
     }
+    // Fallback unlock: if browser blocked autoplay before user tapped, unlock on next tap
+    function unlockOnTap() {
+      if (!userMuted && isPlaying && ytReady && ytPlayer) {
+        try {
+          if (ytPlayer.getPlayerState() !== YT.PlayerState.PLAYING) {
+            ytPlayer.setVolume(TARGET_VOL);
+            ytPlayer.unMute();
+            ytPlayer.playVideo();
+          }
+        } catch (err) {}
+      }
+    }
+    document.addEventListener('touchstart', unlockOnTap, { passive: true });
+    document.addEventListener('click', unlockOnTap, { passive: true });
     function pauseMusic() {
       isPlaying = false;
       musicBtn.classList.remove('on');
